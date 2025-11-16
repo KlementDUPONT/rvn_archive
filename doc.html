@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation API — ᴿⱽᴺ Archive</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+    <script src="https://code.jquery.com/jquery-3.1.1.min.js" integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.js"></script>
+    <style>
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+        }
+        .ui.inverted.menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-radius: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+        .ui.inverted.menu .item {
+            transition: all 0.2s ease;
+        }
+        .ui.inverted.menu .item:hover {
+            background: rgba(255, 255, 255, 0.1) !important;
+        }
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            margin-top: 60px;
+        }
+        section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        section h2 {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            color: #333;
+        }
+        section h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        .method {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #fafafa;
+            border-left: 3px solid #2185d0;
+            border-radius: 0.25rem;
+        }
+        .method h4 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: #2185d0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .method p {
+            margin: 0.5rem 0;
+            color: #666;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-size: 0.9em;
+            color: #e83e8c;
+            font-family: 'Courier New', monospace;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: #d4d4d4;
+        }
+        .example-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f0f0f0;
+            border-radius: 0.25rem;
+            border-left: 3px solid #21ba45;
+        }
+        .utility-list {
+            list-style: none;
+            padding: 0;
+        }
+        .utility-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .utility-list li:last-child {
+            border-bottom: none;
+        }
+        .utility-list code {
+            display: inline-block;
+            margin-right: 0.5rem;
+            min-width: 200px;
+        }
+        .intro-section {
+            background: linear-gradient(135deg, #2185d0 0%, #1678c2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .intro-section h1 {
+            margin: 0 0 1rem 0;
+            color: white;
+        }
+        .intro-section p {
+            margin: 0;
+            opacity: 0.95;
+        }
+        .intro-list {
+            margin-top: 1.5rem;
+        }
+        .intro-list .item {
+            color: rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+<body>
+    <div class="ui inverted menu">
+        <div class="ui container">
+            <a class="item" href="#introduction">
+                <i class="home icon"></i> Introduction
+            </a>
+            <div class="ui dropdown item">
+                <i class="code icon"></i> Classes
+                <i class="dropdown icon"></i>
+                <div class="menu">
+                    <a class="item" href="#totp"><i class="shield icon"></i> TOTP</a>
+                    <a class="item" href="#encryption"><i class="lock icon"></i> Encryption</a>
+                    <a class="item" href="#sanitizer"><i class="filter icon"></i> Sanitizer</a>
+                    <a class="item" href="#database"><i class="database icon"></i> Database</a>
+                    <a class="item" href="#session"><i class="key icon"></i> Session</a>
+                    <a class="item" href="#login"><i class="sign in icon"></i> Login</a>
+                    <a class="item" href="#user"><i class="user icon"></i> User</a>
+                    <a class="item" href="#archive"><i class="archive icon"></i> Archive</a>
+                    <a class="item" href="#admin"><i class="settings icon"></i> Admin</a>
+                    <a class="item" href="#profile"><i class="user circle icon"></i> Profile</a>
+                </div>
+            </div>
+            <a class="item" href="#utilities">
+                <i class="wrench icon"></i> Utilitaires
+            </a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="intro-section">
+            <h1>Documentation API</h1>
+            <p>Documentation complète des classes et fonctions PHP du projet ᴿⱽᴺ Archive</p>
+            <div class="intro-list">
+                <div class="item"><strong>10 classes principales</strong> • <strong>45+ fonctions utilitaires</strong> • <strong>Architecture orientée objet</strong></div>
+            </div>
+        </div>
+
+        <section id="introduction">
+            <h2>Introduction</h2>
+            <p>Ce projet utilise une architecture orientée objet avec des classes PHP pour gérer l'authentification, le chiffrement, les archives et l'administration. Toutes les classes sont définies dans <code>core/class.php</code> et des fonctions wrapper sont disponibles dans <code>core/app.php</code>.</p>
+            
+            <h3>Structure du projet</h3>
+            <ul>
+                <li><strong>core/class.php</strong> : Classes principales (TOTP, Encryption, Sanitizer, Database, Session, Login, User, Archive, Admin, Profile)</li>
+                <li><strong>core/app.php</strong> : Fonctions wrapper et utilitaires</li>
+                <li><strong>config.php</strong> : Configuration centralisée</li>
+            </ul>
+
+            <h3>Chargement des classes</h3>
+            <pre><code>require_once __DIR__ . '/core/app.php';
+// Toutes les classes sont automatiquement chargées</code></pre>
+        </section>
+
+        <section id="totp">
+            <h2>Classe TOTP</h2>
+            <p>Gère l'authentification à deux facteurs (2FA) avec des codes TOTP (Time-based One-Time Password).</p>
+
+            <div class="method">
+                <h4>base32_decode($b32)</h4>
+                <p>Décode une chaîne base32 en binaire.</p>
+                <pre><code>$decoded = TOTP::base32_decode('JBSWY3DPEHPK3PXP');
+// Retourne: string binaire</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>hotp($secret, $counter, $digits = 6)</h4>
+                <p>Génère un code HOTP (HMAC-based One-Time Password).</p>
+                <pre><code>$code = TOTP::hotp('JBSWY3DPEHPK3PXP', 123456, 6);
+// Retourne: "123456" (exemple)</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>totp_now($secret, $timeStep = null, $digits = null, $t = null)</h4>
+                <p>Génère un code TOTP pour le temps actuel.</p>
+                <pre><code>$code = TOTP::totp_now('JBSWY3DPEHPK3PXP');
+// Retourne: code à 6 chiffres valide pendant 30 secondes</code></pre>
+                <button class="ui button primary" onclick="loadExample('totp-now')">Tester</button>
+                <div id="totp-now-result" class="example-result" style="display:none;"></div>
+            </div>
+
+            <div class="method">
+                <h4>verify($secret, $code, $window = null)</h4>
+                <p>Vérifie un code TOTP avec une fenêtre de tolérance.</p>
+                <pre><code>$isValid = TOTP::verify('JBSWY3DPEHPK3PXP', '123456', 1);
+// Retourne: true si le code est valide</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>generateSecret($length = null)</h4>
+                <p>Génère un secret aléatoire en base32.</p>
+                <pre><code>$secret = TOTP::generateSecret(20);
+// Retourne: "JBSWY3DPEHPK3PXP1234" (exemple)</code></pre>
+                <button class="ui button primary" onclick="loadExample('generate-secret')">Générer un secret</button>
+                <div id="generate-secret-result" class="example-result" style="display:none;"></div>
+            </div>
+        </section>
+
+        <section id="encryption">
+            <h2>Classe Encryption</h2>
+            <p>Gère le chiffrement/déchiffrement AES-256-CBC des données sensibles.</p>
+
+            <div class="method">
+                <h4>encrypt($plaintext)</h4>
+                <p>Chiffre un texte en clair avec AES-256-CBC.</p>
+                <pre><code>$encrypted = Encryption::encrypt('Données sensibles');
+// Retourne: string base64 encodée</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>decrypt($b64)</h4>
+                <p>Déchiffre un texte chiffré encodé en base64.</p>
+                <pre><code>$decrypted = Encryption::decrypt($encrypted);
+// Retourne: "Données sensibles"</code></pre>
+            </div>
+        </section>
+
+        <section id="sanitizer">
+            <h2>Classe Sanitizer</h2>
+            <p>Nettoie et valide les données utilisateur pour prévenir les failles de sécurité.</p>
+
+            <div class="method">
+                <h4>username($username)</h4>
+                <p>Valide un nom d'utilisateur (doit commencer par "rvn_").</p>
+                <pre><code>$valid = Sanitizer::username('rvn_testuser');
+// Retourne: "rvn_testuser" ou false si invalide</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>password($password)</h4>
+                <p>Valide un mot de passe (minimum 8 caractères).</p>
+                <pre><code>$valid = Sanitizer::password('monMotDePasse123');
+// Retourne: "monMotDePasse123" ou false si invalide</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>maskEmail($s)</h4>
+                <p>Masque les adresses email dans une chaîne.</p>
+                <pre><code>$masked = Sanitizer::maskEmail('Contact: user@example.com');
+// Retourne: "Contact: us...@example.com"</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>maskPhone($s)</h4>
+                <p>Masque les numéros de téléphone dans une chaîne.</p>
+                <pre><code>$masked = Sanitizer::maskPhone('Tel: +33 6 12 34 56 78');
+// Retourne: "Tel: +33 6 ** ** ** 78"</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>forPreview($data)</h4>
+                <p>Nettoie les données pour la prévisualisation (masque emails, téléphones, etc.).</p>
+                <pre><code>$cleaned = Sanitizer::forPreview($dataArray);
+// Retourne: données nettoyées</code></pre>
+            </div>
+        </section>
+
+        <section id="database">
+            <h2>Classe Database</h2>
+            <p>Singleton pour gérer les interactions avec la base de données via PDO.</p>
+
+            <div class="method">
+                <h4>getInstance()</h4>
+                <p>Récupère l'instance unique de la classe Database.</p>
+                <pre><code>$db = Database::getInstance();</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>select($sql, $params = [])</h4>
+                <p>Exécute une requête SELECT et retourne tous les résultats.</p>
+                <pre><code>$users = Database::select('SELECT * FROM users WHERE role = ?', ['admin']);
+// Retourne: array de résultats</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>selectOne($sql, $params = [])</h4>
+                <p>Exécute une requête SELECT et retourne un seul résultat.</p>
+                <pre><code>$user = Database::selectOne('SELECT * FROM users WHERE id = ?', [1]);
+// Retourne: array ou false</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>insert($sql, $params = [])</h4>
+                <p>Insère une nouvelle ligne et retourne l'ID.</p>
+                <pre><code>$id = Database::insert(
+    'INSERT INTO users (username, password) VALUES (?, ?)',
+    ['rvn_user', password_hash('pass', PASSWORD_BCRYPT)]
+);
+// Retourne: int (ID de la nouvelle ligne)</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>execute($sql, $params = [])</h4>
+                <p>Exécute une requête UPDATE/DELETE.</p>
+                <pre><code>Database::execute('UPDATE users SET role = ? WHERE id = ?', ['admin', 1]);
+// Retourne: bool</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>beginTransaction() / commit() / rollback()</h4>
+                <p>Gère les transactions.</p>
+                <pre><code>Database::beginTransaction();
+try {
+    Database::insert(...);
+    Database::execute(...);
+    Database::commit();
+} catch (Exception $e) {
+    Database::rollback();
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="session">
+            <h2>Classe Session</h2>
+            <p>Gère les sessions PHP de manière sécurisée.</p>
+
+            <div class="method">
+                <h4>start()</h4>
+                <p>Démarre une session sécurisée.</p>
+                <pre><code>Session::start();</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>set($key, $value) / get($key, $default = null)</h4>
+                <p>Définit et récupère des valeurs de session.</p>
+                <pre><code>Session::set('user_id', 123);
+$userId = Session::get('user_id');</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>setUserId($userId) / getUserId()</h4>
+                <p>Gère l'ID de l'utilisateur connecté.</p>
+                <pre><code>Session::setUserId(123);
+$userId = Session::getUserId();</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>destroy()</h4>
+                <p>Détruit la session.</p>
+                <pre><code>Session::destroy();</code></pre>
+            </div>
+        </section>
+
+        <section id="login">
+            <h2>Classe Login</h2>
+            <p>Gère l'authentification et la connexion des utilisateurs.</p>
+
+            <div class="method">
+                <h4>login($pdo, $username, $password, $rememberMe = false)</h4>
+                <p>Connecte un utilisateur.</p>
+                <pre><code>$result = Login::login(null, 'rvn_user', 'password', true);
+// Retourne: true, '2FA_REQUIRED', 'BANNED', ou false</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>verify2FA($pdo, $code)</h4>
+                <p>Vérifie le code 2FA et finalise la connexion.</p>
+                <pre><code>$result = Login::verify2FA(null, '123456');
+// Retourne: true, 'BANNED', ou false</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>isLoggedIn($pdo = null)</h4>
+                <p>Vérifie si l'utilisateur est connecté.</p>
+                <pre><code>$isLoggedIn = Login::isLoggedIn();
+// Retourne: bool</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>logout($redirect = false)</h4>
+                <p>Déconnecte l'utilisateur.</p>
+                <pre><code>Login::logout(true); // Déconnecte et redirige</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>requireLogin($pdo = null)</h4>
+                <p>Requiert que l'utilisateur soit connecté (redirige sinon).</p>
+                <pre><code>Login::requireLogin();</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>require2FA($pdo = null, $isApi = false)</h4>
+                <p>Requiert que le 2FA soit activé (sauf pour les admins).</p>
+                <pre><code>Login::require2FA();</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>createRememberMeToken($pdo, $userId)</h4>
+                <p>Crée un token "remember me" pour la connexion persistante.</p>
+                <pre><code>Login::createRememberMeToken(null, 123);</code></pre>
+            </div>
+        </section>
+
+        <section id="user">
+            <h2>Classe User</h2>
+            <p>Gère les informations et opérations sur les utilisateurs.</p>
+
+            <div class="method">
+                <h4>current($pdo = null)</h4>
+                <p>Récupère l'utilisateur actuellement connecté.</p>
+                <pre><code>$user = User::current();
+// Retourne: array avec les infos utilisateur ou null</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>verifyLegitimacy($pdo = null)</h4>
+                <p>Vérifie que l'utilisateur est légitime (non banni, 2FA activé si nécessaire).</p>
+                <pre><code>User::verifyLegitimacy();</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>requireAdmin($pdo = null)</h4>
+                <p>Requiert que l'utilisateur soit admin (retourne 403 sinon).</p>
+                <pre><code>User::requireAdmin();</code></pre>
+            </div>
+        </section>
+
+        <section id="archive">
+            <h2>Classe Archive</h2>
+            <p>Gère les archives (création, lecture, mise à jour, suppression).</p>
+
+            <div class="method">
+                <h4>create($pdo, $title, $jsonData, $creatorId, $encrypt = false, $meta = [])</h4>
+                <p>Crée une nouvelle archive.</p>
+                <pre><code>$id = Archive::create(
+    null,
+    'Mon archive',
+    json_encode(['data' => 'value']),
+    1,
+    true // chiffrer
+);
+// Retourne: int (ID de l'archive)</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>load($pdo, $id)</h4>
+                <p>Charge une archive par son ID.</p>
+                <pre><code>$archive = Archive::load(null, 1);
+// Retourne: array ou false</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>loadWithDecryptedPayload($pdo, $id)</h4>
+                <p>Charge une archive avec son payload déchiffré.</p>
+                <pre><code>$archive = Archive::loadWithDecryptedPayload(null, 1);
+// Retourne: array avec 'payload_decrypted' ou false</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>update($pdo, $id, $jsonData, $encrypt = false)</h4>
+                <p>Met à jour une archive.</p>
+                <pre><code>Archive::update(null, 1, json_encode(['new' => 'data']), true);</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>delete($pdo, $id)</h4>
+                <p>Supprime une archive.</p>
+                <pre><code>Archive::delete(null, 1);</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>getAll($pdo, $orderBy = 'created_at DESC')</h4>
+                <p>Récupère toutes les archives.</p>
+                <pre><code>$archives = Archive::getAll(null, 'title ASC');
+// Retourne: array d'archives</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>getDefaultTemplate()</h4>
+                <p>Récupère le template par défaut pour une archive.</p>
+                <pre><code>$template = Archive::getDefaultTemplate();
+// Retourne: array JSON</code></pre>
+            </div>
+        </section>
+
+        <section id="admin">
+            <h2>Classe Admin</h2>
+            <p>Gère les opérations d'administration (utilisateurs, logs).</p>
+
+            <div class="method">
+                <h4>handlePostActions($user)</h4>
+                <p>Traite toutes les actions POST de la page admin.</p>
+                <pre><code>$result = Admin::handlePostActions($user);
+// Retourne: ['msg' => '', 'err' => '']</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>getAllUsers()</h4>
+                <p>Récupère tous les utilisateurs.</p>
+                <pre><code>$users = Admin::getAllUsers();
+// Retourne: array d'utilisateurs</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>getAuditLogs($limit = 200)</h4>
+                <p>Récupère les logs d'audit.</p>
+                <pre><code>$logs = Admin::getAuditLogs(100);
+// Retourne: array de logs</code></pre>
+            </div>
+        </section>
+
+        <section id="profile">
+            <h2>Classe Profile</h2>
+            <p>Gère les opérations de profil utilisateur.</p>
+
+            <div class="method">
+                <h4>handlePostActions($user)</h4>
+                <p>Traite toutes les actions POST de la page profil.</p>
+                <pre><code>$result = Profile::handlePostActions($user);
+// Retourne: ['msg' => '', 'err' => '']</code></pre>
+            </div>
+
+            <div class="method">
+                <h4>getUserInfo($userId)</h4>
+                <p>Récupère les informations complètes d'un utilisateur.</p>
+                <pre><code>$info = Profile::getUserInfo(1);
+// Retourne: array avec les infos utilisateur</code></pre>
+            </div>
+        </section>
+
+        <section id="utilities">
+            <h2>Fonctions utilitaires (app.php)</h2>
+            <p>Fonctions wrapper et utilitaires disponibles dans <code>core/app.php</code>.</p>
+
+            <h3>Authentification</h3>
+            <ul class="utility-list">
+                <li><code>is_logged_in()</code> - Vérifie si l'utilisateur est connecté</li>
+                <li><code>current_user($pdo)</code> - Récupère l'utilisateur actuel</li>
+                <li><code>login($pdo, $u, $p, $rememberMe)</code> - Connecte un utilisateur</li>
+                <li><code>logout($redirect)</code> - Déconnecte l'utilisateur</li>
+                <li><code>require_login($pdo)</code> - Requiert la connexion</li>
+                <li><code>require_admin($pdo)</code> - Requiert le rôle admin</li>
+                <li><code>require_2fa($pdo, $isApi)</code> - Requiert le 2FA</li>
+            </ul>
+
+            <h3>Journalisation</h3>
+            <ul class="utility-list">
+                <li><code>audit_log($pdo, $actor_id, $user_id, $action, $details)</code> - Enregistre une action d'audit</li>
+            </ul>
+
+            <h3>TOTP</h3>
+            <ul class="utility-list">
+                <li><code>base32_decode($b32)</code> - Décode base32</li>
+                <li><code>totp_now($secret, $timeStep, $digits, $t)</code> - Génère un code TOTP</li>
+                <li><code>verify_totp($secret, $code, $window)</code> - Vérifie un code TOTP</li>
+                <li><code>base32_random_secret($length)</code> - Génère un secret aléatoire</li>
+                <li><code>otpauth_url($label, $secret, $issuer)</code> - Génère l'URL otpauth</li>
+                <li><code>qr_image_url($otpauth)</code> - Génère l'URL du QR code</li>
+            </ul>
+
+            <h3>Chiffrement</h3>
+            <ul class="utility-list">
+                <li><code>encrypt_payload($plaintext)</code> - Chiffre des données</li>
+                <li><code>decrypt_payload($b64)</code> - Déchiffre des données</li>
+            </ul>
+
+            <h3>Sanitization</h3>
+            <ul class="utility-list">
+                <li><code>sanitize_username($username)</code> - Valide un nom d'utilisateur</li>
+                <li><code>sanitize_password($password)</code> - Valide un mot de passe</li>
+                <li><code>mask_email($s)</code> - Masque les emails</li>
+                <li><code>mask_phone($s)</code> - Masque les téléphones</li>
+                <li><code>sanitize_for_preview($data)</code> - Nettoie pour prévisualisation</li>
+            </ul>
+
+            <h3>Archives</h3>
+            <ul class="utility-list">
+                <li><code>archive_create($pdo, $title, $jsonData, $creatorId, $encrypt, $meta)</code> - Crée une archive</li>
+                <li><code>archive_load($pdo, $id)</code> - Charge une archive</li>
+                <li><code>archive_load_with_decrypted($pdo, $id)</code> - Charge avec payload déchiffré</li>
+                <li><code>archive_update($pdo, $id, $jsonData, $encrypt)</code> - Met à jour une archive</li>
+                <li><code>archive_delete($pdo, $id)</code> - Supprime une archive</li>
+                <li><code>archive_get_all($pdo, $orderBy)</code> - Récupère toutes les archives</li>
+            </ul>
+
+            <h3>Utilitaires</h3>
+            <ul class="utility-list">
+                <li><code>read_uploaded($tmp_path, $name)</code> - Lit un fichier uploadé (JSON/CSV/TXT)</li>
+                <li><code>ensureUtf8($data)</code> - Convertit en UTF-8</li>
+                <li><code>fixDoubleEncoding($str)</code> - Corrige le double encodage UTF-8</li>
+                <li><code>render_2fa_required_overlay($allowAccess)</code> - Génère l'overlay 2FA</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; margin-top: 4rem; color: #999;">
+        <p>Documentation générée pour ᴿⱽᴺ Archive</p>
+    </footer>
+
+    <script>
+        // Initialiser le dropdown Semantic UI
+        $('.ui.dropdown').dropdown();
+
+        // Fonction pour charger des exemples dynamiques via AJAX
+        async function loadExample(type) {
+            const resultDiv = document.getElementById(type + '-result');
+            if (!resultDiv) return;
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div class="loading">Chargement...</div>';
+
+            try {
+                let response;
+                switch(type) {
+                    case 'totp-now':
+                        response = await fetch('api/doc_example.php?type=totp-now');
+                        break;
+                    case 'generate-secret':
+                        response = await fetch('api/doc_example.php?type=generate-secret');
+                        break;
+                    default:
+                        resultDiv.innerHTML = '<p>Exemple non disponible</p>';
+                        return;
+                }
+
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `<pre><code>${JSON.stringify(data, null, 2)}</code></pre>`;
+                } else {
+                    resultDiv.innerHTML = '<p style="color: #d32f2f;">Erreur lors du chargement de l\'exemple</p>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: #d32f2f;">Erreur: ${error.message}</p>`;
+            }
+        }
+
+        // Smooth scroll pour la navigation
+        $('.ui.menu a, .ui.dropdown .menu a').on('click', function(e) {
+            e.preventDefault();
+            const href = $(this).attr('href');
+            if (href && href.startsWith('#')) {
+                const target = $(href);
+                if (target.length) {
+                    $('html, body').animate({
+                        scrollTop: target.offset().top - 70
+                    }, 500);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
